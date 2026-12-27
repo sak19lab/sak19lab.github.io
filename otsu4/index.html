@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>乙4ラボ｜Kimi to Lab</title>
+<meta name="description" content="危険物取扱者 乙種第4類の対策ページ。福岡の試験日カウントダウン、科目別のまとめ、暗記表、ドリル、動画。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* 乙4シリーズ（カルーセル）と同じ：黒 × セーフティイエロー、警告ストライプ */
+:root{
+  --bg:#16181b; --panel:#1f2226; --card:#25292e; --line:#353a41;
+  --y:#f2c230; --o:#ea7a2e; --w:#f2efe7; --mu:#a3a9b0; --ink:#16181b;
+  --sans:'Noto Sans JP',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--w);font-family:var(--sans);font-size:15px;line-height:1.75}
+a{color:var(--y)}
+:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.stripe{height:14px;background:repeating-linear-gradient(-45deg,var(--y) 0 16px,var(--ink) 16px 32px)}
+h1,h2,h3{margin:0;line-height:1.3;text-wrap:balance}
+.lbl{display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.16em;font-weight:700;padding:4px 10px;background:var(--y);color:var(--ink)}
+.lbl.o{background:var(--o)}
+.mu{color:var(--mu)}
+/* ヘッダー */
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-weight:700;letter-spacing:.12em;font-size:13px;color:var(--y);text-decoration:none}
+nav{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+nav a{color:var(--mu);text-decoration:none}
+nav a:hover{color:var(--y)}
+/* ヒーロー */
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;padding-block:44px;align-items:center}
+.kiken{width:92px;height:92px;background:var(--ink);border:6px solid var(--y);display:grid;place-items:center;font-size:60px;font-weight:900;color:var(--y);line-height:1}
+.hero h1{font-size:clamp(30px,5vw,48px);font-weight:900;margin-top:18px}
+.hero h1 em{font-style:normal;color:var(--y)}
+.hero p{color:#cfd2d6;margin:14px 0 0;max-width:30em}
+.count{display:grid;gap:12px}
+.cd{background:var(--panel);border-left:8px solid var(--y);padding:16px 20px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 16px}
+.cd.o{border-left-color:var(--o)}
+.cd .t{font-weight:700;font-size:14px}
+.cd .d{font-size:12px;color:var(--mu)}
+.cd .n{grid-row:1/3;grid-column:2;font-family:var(--mono);font-weight:700;font-size:40px;color:var(--y);line-height:1;text-align:right}
+.cd.o .n{color:var(--o)}
+.cd .n small{font-family:var(--sans);font-size:14px;color:var(--w);margin-left:4px}
+.src{font-size:12px;color:var(--mu)}
+/* セクション */
+section{padding-block:44px;border-top:1px solid var(--line)}
+.sh{margin-bottom:22px}
+.sh h2{font-size:26px;font-weight:900;margin-top:10px}
+.sh p{margin:6px 0 0;color:var(--mu);font-size:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.box{background:var(--panel);padding:18px 20px;min-width:0}
+.box .k{font-family:var(--mono);font-size:12px;color:var(--y);letter-spacing:.1em}
+.box .v{font-size:34px;font-weight:900;font-family:var(--mono);line-height:1.2;margin:4px 0}
+.box .v small{font-size:14px;font-family:var(--sans);font-weight:700;margin-left:4px}
+.box p{margin:0;font-size:14px;color:#cfd2d6}
+.note{margin-top:14px;font-size:14px;color:#cfd2d6}
+.note b{color:var(--o)}
+/* ロードマップ */
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--y);color:var(--ink)}
+.road>div{padding:18px 18px 20px;border-right:3px solid rgba(22,24,27,.85);min-width:0}
+.road>div:last-child{border-right:0}
+.road .m{font-family:var(--mono);font-weight:700;font-size:26px}
+.road .t{font-weight:900;font-size:16px;margin-top:4px}
+.road .s{font-size:13px;opacity:.8;margin-top:4px}
+/* 科目タブ */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{font:inherit;font-weight:700;font-size:14px;cursor:pointer;border:2px solid var(--line);background:transparent;color:var(--mu);padding:8px 16px}
+.tab[aria-selected="true"]{background:var(--y);border-color:var(--y);color:var(--ink)}
+.tab .c{font-family:var(--mono);font-size:12px;margin-left:6px;opacity:.8}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
+.card{background:var(--card);display:flex;flex-direction:column;min-width:0;border:1px solid var(--line)}
+.card button.open{all:unset;cursor:pointer;display:block}
+.card button.open:focus-visible{outline:2px solid var(--y)}
+.card img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#000}
+.card .b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:15px;font-weight:900}
+.card .meta{font-family:var(--mono);font-size:11px;color:var(--mu);letter-spacing:.06em}
+.card .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.chip{font-size:12px;font-weight:700;text-decoration:none;padding:4px 10px;border:1px solid var(--y);color:var(--y)}
+.chip.v{border-color:var(--o);color:var(--o)}
+/* 暗記表 */
+.tblwrap{overflow-x:auto;background:var(--panel);margin-bottom:18px}
+table{width:100%;border-collapse:collapse;min-width:600px}
+table.n{min-width:0}
+th:first-child,td:first-child{white-space:nowrap;font-weight:700}
+td.num.w{white-space:normal}
+caption{text-align:left;font-weight:900;font-size:16px;padding:14px 16px 4px;color:var(--y)}
+th,td{text-align:left;padding:10px 16px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
+th{font-size:12px;color:var(--mu);font-weight:700;letter-spacing:.06em}
+td.num{font-family:var(--mono);font-weight:700;white-space:nowrap}
+td.hl{color:var(--o);font-weight:700}
+.tnote{font-size:12px;color:var(--mu);padding:6px 16px 14px}
+/* 受験記録 */
+.diary{background:var(--panel);padding:22px}
+.diary .empty{color:#cfd2d6}
+.diary ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.diary li{display:grid;grid-template-columns:110px 1fr;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.diary .dt{font-family:var(--mono);color:var(--y);font-size:13px}
+/* ドリル・動画 */
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cta a{display:block;background:var(--y);color:var(--ink);text-decoration:none;padding:20px 22px}
+.cta a.sec{background:var(--panel);color:var(--w);border:2px solid var(--y)}
+.cta .t{font-weight:900;font-size:18px}
+.cta .s{font-size:13px;opacity:.85}
+.vids{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
+.vids a{display:block;background:var(--panel);padding:10px 14px;text-decoration:none;color:var(--w);font-size:14px;font-weight:700;border-left:4px solid var(--o)}
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--mu)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:22px}
+/* スライドビューア */
+.viewer{position:fixed;inset:0;background:rgba(10,11,13,.94);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top,0px)) 12px max(12px,env(safe-area-inset-bottom,0px))}
+.viewer[hidden]{display:none}
+.viewer .top{width:min(560px,100%);display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px}
+.viewer .top b{font-size:15px}
+.viewer .pos{font-family:var(--mono);color:var(--y);font-size:13px}
+.viewer .stage{position:relative;width:min(560px,100%,calc((100vh - 150px) * .8));aspect-ratio:4/5;background:#000}
+.viewer .stage img{width:100%;height:100%;object-fit:contain;display:block}
+.viewer .nav{position:absolute;top:0;bottom:0;width:30%;background:transparent;border:0;cursor:pointer}
+.viewer .nav.l{left:0}.viewer .nav.r{right:0}
+.viewer .ctrls{display:flex;gap:10px;margin-top:12px}
+.btn{font:inherit;font-weight:700;font-size:14px;cursor:pointer;background:var(--y);color:var(--ink);border:0;padding:8px 18px}
+.btn.g{background:transparent;color:var(--w);border:1px solid var(--line)}
+.dots{display:flex;gap:6px;margin-top:10px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--y)}
+@media (max-width:760px){
+  .hero .wrap{grid-template-columns:1fr;gap:24px;padding-block:32px}
+  .grid3{grid-template-columns:1fr}
+  .road{grid-template-columns:1fr 1fr}
+  .road>div:nth-child(2){border-right:0}
+  .road>div:nth-child(-n+2){border-bottom:3px solid rgba(22,24,27,.85)}
+  .cta{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<header><div class="wrap">
+  <a class="brand" href="../">← KIMI TO LAB</a>
+  <nav><a href="#exam">試験の基本</a><a href="#roadmap">ロードマップ</a><a href="#study">科目別まとめ</a><a href="#cheat">暗記表</a><a href="#practice">ドリル・動画</a><a href="#diary">先生も受験中</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <div class="kiken" aria-hidden="true">危</div>
+    <h1>乙4、<em>2月</em>で<br>合格しよう。</h1>
+    <p>危険物取扱者 乙種第4類の対策ページ。インスタのまとめ、暗記表、ドリル、動画をここに集めています。現役の高校理科教員がつくっています。</p>
+  </div>
+  <div class="count" id="count">
+    <div class="cd o"><span class="t">申込みの締め切り</span><span class="d">2027年1月7日（木）電子申請は23:59まで</span><span class="n" data-date="2027-01-07T23:59:00+09:00">--<small>日</small></span></div>
+    <div class="cd"><span class="t">北九州地区・筑後地区</span><span class="d">2027年2月21日（日）</span><span class="n" data-date="2027-02-21T09:00:00+09:00">--<small>日</small></span></div>
+    <div class="cd"><span class="t">福岡地区・筑豊地区</span><span class="d">2027年2月28日（日）</span><span class="n" data-date="2027-02-28T09:00:00+09:00">--<small>日</small></span></div>
+    <div class="src">福岡県の令和8年度 第3回 危険物取扱者試験。最新の情報は<a href="https://www.shoubo-shiken.or.jp/" target="_blank" rel="noopener">消防試験研究センター</a>（福岡県支部）で確認してください。</div>
+  </div>
+</div></div>
+
+<main>
+<section id="exam"><div class="wrap">
+  <div class="sh"><span class="lbl">EXAM</span><h2>試験の基本</h2><p>3科目すべてで6割以上とれば合格。1科目でも6割に届かないと不合格。</p></div>
+  <div class="grid3">
+    <div class="box"><div class="k">法令</div><div class="v">15<small>問</small></div><p>危険物に関する法令。合格には9問以上。</p></div>
+    <div class="box"><div class="k">物理・化学</div><div class="v">10<small>問</small></div><p>基礎的な物理学及び基礎的な化学。合格には6問以上。</p></div>
+    <div class="box"><div class="k">性質・消火</div><div class="v">10<small>問</small></div><p>危険物の性質並びにその火災予防及び消火の方法。合格には6問以上。</p></div>
+  </div>
+  <p class="note">試験は5択のマークシートで、試験時間は2時間。<b>苦手な科目を残さない</b>のがいちばんの作戦です。</p>
+</div></section>
+
+<section id="roadmap"><div class="wrap">
+  <div class="sh"><span class="lbl">ROADMAP</span><h2>2月までのプラン</h2><p>3科目を並行して、少しずつ進める。</p></div>
+  <div class="road">
+    <div><div class="m">11月</div><div class="t">物理・化学 ＋ 法令の基本</div><div class="s">燃焼・比重・静電気／品名・指定数量・取扱者</div></div>
+    <div><div class="m">12月</div><div class="t">性質・消火 ＋ 法令の施設</div><div class="s">消火剤・第4類の性質／製造所等・保安距離</div></div>
+    <div><div class="m">1月</div><div class="t">法令の残り ＋ 申込み</div><div class="s">貯蔵・取扱いの基準など。申込みは1月7日まで</div></div>
+    <div><div class="m">2月</div><div class="t">模試で総仕上げ</div><div class="s">本番形式で、時間配分も練習</div></div>
+  </div>
+</div></section>
+
+<section id="study"><div class="wrap">
+  <div class="sh"><span class="lbl">STUDY</span><h2>科目別まとめ</h2><p>インスタ（@kimi_to_lab）で投稿しているまとめです。カードを押すと、スワイプで全ページ見られます。</p></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section id="cheat"><div class="wrap">
+  <div class="sh"><span class="lbl">CHEAT SHEET</span><h2>暗記表</h2><p>試験の直前に見直す用。横にスクロールできます。</p></div>
+  <div class="tblwrap"><table>
+    <caption>第4類の品名・引火点・指定数量</caption>
+    <tr><th>品名</th><th>決め方（1気圧）</th><th>代表例</th><th>指定数量</th></tr>
+    <tr><td>特殊引火物</td><td>発火点 100 [℃] 以下、または引火点 −20 [℃] 以下で沸点 40 [℃] 以下</td><td>ジエチルエーテル・二硫化炭素</td><td class="num">50 [L]</td></tr>
+    <tr><td>第1石油類</td><td>引火点 21 [℃] 未満</td><td>ガソリン・アセトン</td><td class="num">200 [L]（水溶性 400）</td></tr>
+    <tr><td>アルコール類</td><td>炭素数1〜3の飽和1価アルコール</td><td>メタノール・エタノール</td><td class="num">400 [L]</td></tr>
+    <tr><td>第2石油類</td><td>引火点 21〜70 [℃] 未満</td><td>灯油・軽油</td><td class="num">1000 [L]（水溶性 2000）</td></tr>
+    <tr><td>第3石油類</td><td>引火点 70〜200 [℃] 未満</td><td>重油・クレオソート油</td><td class="num">2000 [L]（水溶性 4000）</td></tr>
+    <tr><td>第4石油類</td><td>引火点 200〜250 [℃] 未満</td><td>ギヤー油・シリンダー油</td><td class="num">6000 [L]</td></tr>
+    <tr><td>動植物油類</td><td>引火点 250 [℃] 未満</td><td>アマニ油・ヤシ油</td><td class="num">10000 [L]</td></tr>
+  </table><div class="tnote">倍数 ＝ 貯蔵量 ÷ 指定数量。何種類もあるときは倍数をたし、合計が1以上なら消防法の規制を受ける。</div></div>
+
+  <div class="tblwrap"><table>
+    <caption>消火剤のおもな効果</caption>
+    <tr><th>消火剤</th><th>おもな効果</th><th>油の火災</th></tr>
+    <tr><td>水</td><td>冷却</td><td class="hl">向かない</td></tr>
+    <tr><td>強化液</td><td>冷却・抑制</td><td>霧状なら使える</td></tr>
+    <tr><td>泡</td><td>窒息・冷却</td><td>使える（水溶性の液体には耐アルコール泡）</td></tr>
+    <tr><td>二酸化炭素</td><td>窒息</td><td>使える</td></tr>
+    <tr><td>ハロゲン化物</td><td>抑制・窒息</td><td>使える</td></tr>
+    <tr><td>粉末</td><td>抑制・窒息</td><td>使える</td></tr>
+  </table><div class="tnote">消火の四要素：除去（可燃物）・窒息（酸素）・冷却（熱）・抑制（連鎖反応）。</div></div>
+
+  <div class="tblwrap"><table class="n">
+    <caption>保安距離</caption>
+    <tr><th>守る相手</th><th>距離</th></tr>
+    <tr><td>住居</td><td class="num">10 [m] 以上</td></tr>
+    <tr><td>高圧ガス施設など</td><td class="num">20 [m] 以上</td></tr>
+    <tr><td>学校・病院など</td><td class="num">30 [m] 以上</td></tr>
+    <tr><td>重要文化財など</td><td class="num">50 [m] 以上</td></tr>
+    <tr><td>特別高圧架空電線</td><td class="num w">水平距離 3 [m]（7000〜35000 [V]）・5 [m]（35000 [V] をこえる）</td></tr>
+  </table><div class="tnote">保安距離が必要なのは、製造所・屋内貯蔵所・屋外タンク貯蔵所・屋外貯蔵所・一般取扱所の5つ。</div></div>
+
+  <div class="tblwrap"><table class="n">
+    <caption>まちがえやすいポイント</caption>
+    <tr><th>テーマ</th><th>覚え方</th></tr>
+    <tr><td>引火点と発火点</td><td>引火点：火を近づけると燃える／発火点：火を近づけなくても加熱だけで燃える。引火点の低さと発火点の低さは別もの（ガソリンと灯油で逆転）。</td></tr>
+    <tr><td>比重と蒸気比重</td><td>比重：水が1、小さいと浮く（例外：二硫化炭素は沈む）／蒸気比重：空気が1、大きいと低い所にたまる。</td></tr>
+    <tr><td>熱化学方程式</td><td>乙4は「右辺の＋が発熱」。高校の化学の ΔH は「−が発熱」。熱の大きさは同じ。</td></tr>
+    <tr><td>届出の期限</td><td>品名・数量・倍数の変更：変更する日の10日前まで（事前）／譲渡・引渡し、廃止：遅滞なく（事後）。</td></tr>
+    <tr><td>仮貯蔵・仮取扱い</td><td>届出ではなく、消防長または消防署長の<b>承認</b>で10日以内。</td></tr>
+    <tr><td>立会い</td><td>立ち会えるのは甲種と乙種だけ。乙4は第4類だけ。丙種は立ち会えない。</td></tr>
+  </table></div>
+</div></section>
+
+<section id="practice"><div class="wrap">
+  <div class="sh"><span class="lbl">PRACTICE</span><h2>ドリル・動画</h2><p>まとめで覚えたら、ドリルで本番の形に慣れよう。</p></div>
+  <div class="cta">
+    <a href="https://sak19lab.github.io/physics/otsu4-drill/" target="_blank" rel="noopener"><div class="t">乙4ドリルを始める</div><div class="s">物理・化学を4択と○×で。最後は本番形式の模試10問。</div></a>
+    <a class="sec" href="https://www.instagram.com/kimi_to_lab/" target="_blank" rel="noopener"><div class="t">インスタで新しいまとめを見る</div><div class="s">@kimi_to_lab で毎週投稿中。</div></a>
+  </div>
+  <ul class="vids" id="vids"></ul>
+</div></section>
+
+<section id="diary"><div class="wrap">
+  <div class="sh"><span class="lbl o">DIARY</span><h2>先生も受験中</h2><p>このページをつくっている先生も、2月の試験を受けます。勉強の記録をここに残していきます。</p></div>
+  <div class="diary" id="diaryBox"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>Kimi to Lab ｜ 乙4ラボ</span>
+  <span><a href="../">ポータルへ戻る</a>　<a href="https://www.instagram.com/kimi_to_lab/" target="_blank" rel="noopener">Instagram</a>　<a href="https://www.youtube.com/@Kimi_to_lab" target="_blank" rel="noopener">YouTube</a></span>
+</div></footer>
+<div class="stripe"></div>
+
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="vTitle">
+  <div class="top"><b id="vTitle"></b><span class="pos" id="vPos"></span></div>
+  <div class="stage" id="stage">
+    <img id="vImg" alt="">
+    <button class="nav l" id="vPrevArea" aria-label="前のページ"></button>
+    <button class="nav r" id="vNextArea" aria-label="次のページ"></button>
+  </div>
+  <div class="dots" id="vDots"></div>
+  <div class="ctrls"><button class="btn g" id="vPrev">← 前へ</button><button class="btn" id="vNext">次へ →</button><button class="btn g" id="vClose">閉じる</button></div>
+</div>
+
+<script>
+const Y="https://www.youtube.com/watch?v=", DRILL="https://sak19lab.github.io/physics/otsu4-drill/";
+// 科目別のまとめ：id はカルーセルの画像フォルダ名、n はページ数
+const TOPICS={
+  law:{name:"法令",items:[
+    {id:"bunrui",t:"第4類の7つの品名",n:6},
+    {id:"shitei",t:"指定数量と倍数",n:6},
+    {id:"toriatsukai",t:"危険物取扱者と立会い・保安講習",n:6},
+    {id:"shinsei",t:"許可・承認・届出のちがい",n:6},
+    {id:"seizosho",t:"製造所等の区分（12種類）",n:6},
+    {id:"hoan",t:"保安距離と保有空地",n:6}]},
+  chem:{name:"物理・化学",items:[
+    {id:"nensho",t:"燃焼の三要素",n:7},
+    {id:"hani",t:"燃焼範囲",n:6},
+    {id:"hiju",t:"比重と蒸気比重",n:8},
+    {id:"seiden",t:"静電気",n:6},
+    {id:"netsu",t:"熱の移動",n:6},
+    {id:"hinetsu",t:"比熱と熱量",n:6},
+    {id:"jotai",t:"状態変化",n:6},
+    {id:"busshitsu",t:"物質の種類",n:6},
+    {id:"mol1",t:"molシリーズ① molの正体",n:6,v:[["molの正体","JEWUJ9HqOso"]]},
+    {id:"mol2",t:"molシリーズ② 係数比",n:6,v:[["係数比＝molの比","LMMeTAHxLhk"]]},
+    {id:"mol3",t:"molシリーズ③ 必要な酸素の量",n:6},
+    {id:"mol4",t:"molシリーズ④ 熱化学方程式",n:7},
+    {id:"deltaH",t:"発熱は＋？−？（ΔHとのちがい）",n:7},
+    {id:"sanka",t:"酸化と還元",n:6},
+    {id:"sanenki",t:"酸と塩基",n:6},
+    {id:"sokudo",t:"反応速度と触媒",n:6},
+    {id:"yuki",t:"有機化合物",n:6},
+    {id:"shizen",t:"自然発火",n:6}]},
+  prop:{name:"性質・消火",items:[
+    {id:"inka2",t:"引火点と発火点",n:6},
+    {id:"kyotsu",t:"第4類に共通する性質",n:6},
+    {id:"shokazai",t:"消火剤の種類と効果",n:6}]}
+};
+const VIDEOS=[["スタート編｜乙4の勉強法","l3oR3MwNiCE"],["物理・化学編① molの正体","JEWUJ9HqOso"],["係数比＝molの比","LMMeTAHxLhk"]];
+// 先生の受験記録：{d:"2027-01-10", t:"法令の指定数量を覚えた"} の形で上に足していく
+const DIARY=[];
+
+const $=s=>document.querySelector(s);
+let curTab="chem";
+try{const t=localStorage.getItem("otsu4-tab");if(t&&TOPICS[t])curTab=t}catch(e){}
+function renderTabs(){
+  $("#tabs").innerHTML=Object.entries(TOPICS).map(([k,v])=>`<button class="tab" role="tab" data-k="${k}" aria-selected="${k===curTab}">${v.name}<span class="c">${v.items.length}</span></button>`).join("");
+}
+function renderCards(){
+  $("#cards").innerHTML=TOPICS[curTab].items.map((it,i)=>`<div class="card">
+    <button class="open" data-i="${i}" aria-label="${it.t}のまとめを開く"><img src="img/${it.id}/thumb.webp" alt="${it.t}" loading="lazy" width="360" height="450"></button>
+    <div class="b"><h3>${it.t}</h3><div class="meta">${TOPICS[curTab].name.toUpperCase()} · ${it.n} PAGES</div>
+    <div class="links"><a class="chip" href="${DRILL}" target="_blank" rel="noopener">ドリル</a>${(it.v||[]).map(v=>`<a class="chip v" href="${Y+v[1]}" target="_blank" rel="noopener">動画</a>`).join("")}</div></div></div>`).join("");
+}
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;curTab=b.dataset.k;try{localStorage.setItem("otsu4-tab",curTab)}catch(e){}renderTabs();renderCards()});
+// ビューア
+let cur=null,page=1,lastFocus=null;
+function show(){ $("#vImg").src=`img/${cur.id}/${page}.webp`; $("#vImg").alt=`${cur.t} ${page}ページ目`;
+  $("#vPos").textContent=`${page} / ${cur.n}`; $("#vDots").innerHTML=Array.from({length:cur.n},(_,i)=>`<i class="${i+1===page?"on":""}"></i>`).join("");
+  $("#vPrev").disabled=page===1; $("#vNext").textContent=page===cur.n?"最初へ":"次へ →"; }
+function openV(it){cur=it;page=1;lastFocus=document.activeElement;$("#vTitle").textContent=it.t;$("#viewer").hidden=false;document.body.style.overflow="hidden";show();$("#vNext").focus();
+  for(let i=2;i<=it.n;i++){const im=new Image();im.src=`img/${it.id}/${i}.webp`}}
+function closeV(){$("#viewer").hidden=true;document.body.style.overflow="";if(lastFocus)lastFocus.focus()}
+function next(){page=page===cur.n?1:page+1;show()} function prev(){if(page>1){page--;show()}}
+$("#cards").addEventListener("click",e=>{const b=e.target.closest("button.open");if(!b)return;openV(TOPICS[curTab].items[+b.dataset.i])});
+$("#vNext").onclick=next;$("#vPrev").onclick=prev;$("#vNextArea").onclick=next;$("#vPrevArea").onclick=prev;$("#vClose").onclick=closeV;
+$("#viewer").addEventListener("click",e=>{if(e.target.id==="viewer")closeV()});
+document.addEventListener("keydown",e=>{if($("#viewer").hidden)return;if(e.key==="ArrowRight")next();else if(e.key==="ArrowLeft")prev();else if(e.key==="Escape")closeV()});
+let sx=null;$("#stage").addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
+$("#stage").addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){dx<0?next():prev()}sx=null});
+// カウントダウン
+function tick(){const now=Date.now();document.querySelectorAll(".cd .n").forEach(el=>{const d=Math.ceil((new Date(el.dataset.date)-now)/86400000);
+  el.innerHTML=d>0?`${d}<small>日</small>`:(d===0?`今日`:`<small>終了</small>`)})}
+tick();setInterval(tick,3600000);
+// 動画・受験記録
+$("#vids").innerHTML=VIDEOS.map(v=>`<li><a href="${Y+v[1]}" target="_blank" rel="noopener">▶ ${v[0]}</a></li>`).join("");
+$("#diaryBox").innerHTML=DIARY.length?`<ol>${DIARY.map(x=>`<li><span class="dt">${x.d}</span><span>${x.t}</span></li>`).join("")}</ol>`:`<p class="empty">記録はこれから。勉強が進んだら、ここに少しずつ書いていきます。</p>`;
+renderTabs();renderCards();
+</script>
+</body>
+</html>
