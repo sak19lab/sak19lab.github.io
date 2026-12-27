@@ -185,7 +185,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 </div></section>
 
 <section id="study"><div class="wrap">
-  <div class="sh"><span class="lbl">STUDY</span><h2>科目別まとめ</h2><p>インスタ（@kimi_to_lab）で投稿しているまとめです。カードを押すと、スワイプで全ページ見られます。</p></div>
+  <div class="sh"><span class="lbl">STUDY</span><h2>科目別まとめ</h2><p>カードを押すと、スワイプで全ページ見られます。インスタ（@kimi_to_lab）では、先生のナレーションつきのリールで聞けます。</p></div>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="cards" id="cards"></div>
 </div></section>
@@ -241,7 +241,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   <div class="sh"><span class="lbl">PRACTICE</span><h2>ドリル・動画</h2><p>まとめで覚えたら、ドリルで本番の形に慣れよう。</p></div>
   <div class="cta">
     <a href="https://sak19lab.github.io/physics/otsu4-drill/" target="_blank" rel="noopener"><div class="t">乙4ドリルを始める</div><div class="s">物理・化学を4択と○×で。最後は本番形式の模試10問。</div></a>
-    <a class="sec" href="https://www.instagram.com/kimi_to_lab/" target="_blank" rel="noopener"><div class="t">インスタで新しいまとめを見る</div><div class="s">@kimi_to_lab で毎週投稿中。</div></a>
+    <a class="sec" href="https://www.instagram.com/kimi_to_lab/" target="_blank" rel="noopener"><div class="t">インスタで声つきリールを見る</div><div class="s">@kimi_to_lab で、まとめにナレーションをつけて投稿中。</div></a>
   </div>
   <ul class="vids" id="vids"></ul>
 </div></section>
@@ -267,7 +267,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   </div>
   <div class="dots" id="vDots"></div>
   <div class="ctrls"><button class="btn g" id="vPrev">← 前へ</button><button class="btn" id="vNext">次へ →</button><button class="btn g" id="vClose">閉じる</button></div>
-  <a class="igcta" id="vIg" hidden target="_blank" rel="noopener">インスタで保存して、試験前に見返そう →</a>
+  <a class="igcta" id="vIg" hidden target="_blank" rel="noopener">▶ 先生の声つきリールで聞く・保存する</a>
 </div>
 
 <script>
@@ -321,7 +321,7 @@ function renderCards(){
   $("#cards").innerHTML=TOPICS[curTab].items.map((it,i)=>`<div class="card">
     <button class="open" data-i="${i}" aria-label="${it.t}のまとめを開く"><img src="img/${it.id}/thumb.webp" alt="${it.t}" loading="lazy" width="360" height="450"></button>
     <div class="b"><h3>${it.t}</h3><div class="meta">${TOPICS[curTab].name.toUpperCase()} · ${it.n} PAGES</div>
-    <div class="links">${it.ig?`<a class="chip ig" href="${IG+it.ig}/" target="_blank" rel="noopener">インスタで保存</a>`:`<span class="chip soon">インスタは近日公開</span>`}${(it.more||[]).map(m=>`<a class="chip ig" href="${IG+m[1]}/" target="_blank" rel="noopener">${m[0]}</a>`).join("")}<a class="chip" href="${DRILL}" target="_blank" rel="noopener">ドリル</a>${(it.v||[]).map(v=>`<a class="chip v" href="${Y+v[1]}" target="_blank" rel="noopener">動画</a>`).join("")}</div></div></div>`).join("");
+    <div class="links">${it.ig?`<a class="chip ig" href="${IG+it.ig}/" target="_blank" rel="noopener">▶ 声つきリールで見る</a>`:`<span class="chip soon">リールは近日公開</span>`}${(it.more||[]).map(m=>`<a class="chip ig" href="${IG+m[1]}/" target="_blank" rel="noopener">${m[0]}</a>`).join("")}<a class="chip" href="${DRILL}" target="_blank" rel="noopener">ドリル</a>${(it.v||[]).map(v=>`<a class="chip v" href="${Y+v[1]}" target="_blank" rel="noopener">動画</a>`).join("")}</div></div></div>`).join("");
 }
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;curTab=b.dataset.k;try{localStorage.setItem("otsu4-tab",curTab)}catch(e){}renderTabs();renderCards()});
 // ビューア
