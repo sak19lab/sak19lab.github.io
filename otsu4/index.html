@@ -82,6 +82,10 @@ section{padding-block:44px;border-top:1px solid var(--line)}
 .card .meta{font-family:var(--mono);font-size:11px;color:var(--mu);letter-spacing:.06em}
 .card .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
 .chip{font-size:12px;font-weight:700;text-decoration:none;padding:4px 10px;border:1px solid var(--y);color:var(--y)}
+.chip.ig{background:var(--y);color:var(--ink)}
+.chip.soon{border-color:var(--line);color:var(--mu);font-weight:500}
+.igcta{display:block;margin-top:12px;text-align:center;text-decoration:none;font-weight:900;font-size:14px;background:var(--y);color:var(--ink);padding:10px 18px;width:min(560px,100%)}
+.igcta[hidden]{display:none}
 .chip.v{border-color:var(--o);color:var(--o)}
 /* 暗記表 */
 .tblwrap{overflow-x:auto;background:var(--panel);margin-bottom:18px}
@@ -263,12 +267,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   </div>
   <div class="dots" id="vDots"></div>
   <div class="ctrls"><button class="btn g" id="vPrev">← 前へ</button><button class="btn" id="vNext">次へ →</button><button class="btn g" id="vClose">閉じる</button></div>
+  <a class="igcta" id="vIg" hidden target="_blank" rel="noopener">インスタで保存して、試験前に見返そう →</a>
 </div>
 
 <script>
-const Y="https://www.youtube.com/watch?v=", DRILL="https://sak19lab.github.io/physics/otsu4-drill/";
+const IG="https://www.instagram.com/reel/", Y="https://www.youtube.com/watch?v=", DRILL="https://sak19lab.github.io/physics/otsu4-drill/";
 // 科目別のまとめ：id はカルーセルの画像フォルダ名、n はページ数
 const TOPICS={
+  start:{name:"スタート",items:[
+    {id:"start",ig:"DfGWsskjzeA",t:"乙4スタート編｜試験のしくみと勉強の始め方",n:6,v:[["スタート編","l3oR3MwNiCE"]]}]},
   law:{name:"法令",items:[
     {id:"bunrui",t:"第4類の7つの品名",n:6},
     {id:"shitei",t:"指定数量と倍数",n:6},
@@ -281,15 +288,15 @@ const TOPICS={
     {id:"hani",t:"燃焼範囲",n:6},
     {id:"hiju",t:"比重と蒸気比重",n:8},
     {id:"seiden",t:"静電気",n:6},
-    {id:"netsu",t:"熱の移動",n:6},
-    {id:"hinetsu",t:"比熱と熱量",n:6},
+    {id:"netsu",ig:"DhC6g5sp2AM",t:"熱の移動",n:6},
+    {id:"hinetsu",ig:"Dg429t3zYQt",t:"比熱と熱量",n:6},
     {id:"jotai",t:"状態変化",n:6},
     {id:"busshitsu",t:"物質の種類",n:6},
-    {id:"mol1",t:"molシリーズ① molの正体",n:6,v:[["molの正体","JEWUJ9HqOso"]]},
-    {id:"mol2",t:"molシリーズ② 係数比",n:6,v:[["係数比＝molの比","LMMeTAHxLhk"]]},
-    {id:"mol3",t:"molシリーズ③ 必要な酸素の量",n:6},
-    {id:"mol4",t:"molシリーズ④ 熱化学方程式",n:7},
-    {id:"deltaH",t:"発熱は＋？−？（ΔHとのちがい）",n:7},
+    {id:"mol1",ig:"DfJKx9cjpB0",t:"molシリーズ① molの正体",n:6,v:[["molの正体","JEWUJ9HqOso"]]},
+    {id:"mol2",ig:"DfMHA0_k0Rs",t:"molシリーズ② 係数比",n:6,v:[["係数比＝molの比","LMMeTAHxLhk"]]},
+    {id:"mol3",ig:"DfOYhCjD5md",t:"molシリーズ③ 必要な酸素の量",n:6},
+    {id:"mol4",ig:"Dflslvfj8F_",t:"molシリーズ④ 熱化学方程式",n:7},
+    {id:"deltaH",ig:"Dg1g3KtvLy8",t:"発熱は＋？−？（ΔHとのちがい）",n:7,more:[["深掘り：なぜΔHはマイナス？","Dg894MJTGTd"]]},
     {id:"sanka",t:"酸化と還元",n:6},
     {id:"sanenki",t:"酸と塩基",n:6},
     {id:"sokudo",t:"反応速度と触媒",n:6},
@@ -314,14 +321,14 @@ function renderCards(){
   $("#cards").innerHTML=TOPICS[curTab].items.map((it,i)=>`<div class="card">
     <button class="open" data-i="${i}" aria-label="${it.t}のまとめを開く"><img src="img/${it.id}/thumb.webp" alt="${it.t}" loading="lazy" width="360" height="450"></button>
     <div class="b"><h3>${it.t}</h3><div class="meta">${TOPICS[curTab].name.toUpperCase()} · ${it.n} PAGES</div>
-    <div class="links"><a class="chip" href="${DRILL}" target="_blank" rel="noopener">ドリル</a>${(it.v||[]).map(v=>`<a class="chip v" href="${Y+v[1]}" target="_blank" rel="noopener">動画</a>`).join("")}</div></div></div>`).join("");
+    <div class="links">${it.ig?`<a class="chip ig" href="${IG+it.ig}/" target="_blank" rel="noopener">インスタで保存</a>`:`<span class="chip soon">インスタは近日公開</span>`}${(it.more||[]).map(m=>`<a class="chip ig" href="${IG+m[1]}/" target="_blank" rel="noopener">${m[0]}</a>`).join("")}<a class="chip" href="${DRILL}" target="_blank" rel="noopener">ドリル</a>${(it.v||[]).map(v=>`<a class="chip v" href="${Y+v[1]}" target="_blank" rel="noopener">動画</a>`).join("")}</div></div></div>`).join("");
 }
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;curTab=b.dataset.k;try{localStorage.setItem("otsu4-tab",curTab)}catch(e){}renderTabs();renderCards()});
 // ビューア
 let cur=null,page=1,lastFocus=null;
 function show(){ $("#vImg").src=`img/${cur.id}/${page}.webp`; $("#vImg").alt=`${cur.t} ${page}ページ目`;
   $("#vPos").textContent=`${page} / ${cur.n}`; $("#vDots").innerHTML=Array.from({length:cur.n},(_,i)=>`<i class="${i+1===page?"on":""}"></i>`).join("");
-  $("#vPrev").disabled=page===1; $("#vNext").textContent=page===cur.n?"最初へ":"次へ →"; }
+  $("#vPrev").disabled=page===1; const ig=$("#vIg"); if(cur.ig){ig.href=IG+cur.ig+"/";ig.hidden=page!==cur.n}else ig.hidden=true; $("#vNext").textContent=page===cur.n?"最初へ":"次へ →"; }
 function openV(it){cur=it;page=1;lastFocus=document.activeElement;$("#vTitle").textContent=it.t;$("#viewer").hidden=false;document.body.style.overflow="hidden";show();$("#vNext").focus();
   for(let i=2;i<=it.n;i++){const im=new Image();im.src=`img/${it.id}/${i}.webp`}}
 function closeV(){$("#viewer").hidden=true;document.body.style.overflow="";if(lastFocus)lastFocus.focus()}
